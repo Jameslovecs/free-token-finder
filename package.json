@@ -1,0 +1,6 @@
+{
+  "name": "free-token-finder", "version": "1.0.0", "private": true,
+  "description": "A free, source-backed AI API offer finder and model playground",
+  "type": "module", "scripts": {"dev": "node scripts/serve.mjs", "test": "node --test", "check": "node --check dist/app.js && node --check dist/core.js", "build": "node scripts/validate.mjs"},
+  "engines": {"node": ">=20"}, "license": "MIT"
+}

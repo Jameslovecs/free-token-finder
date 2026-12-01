@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Find free AI API credits, compare verified offers, explore live free models, and run your first API call. No account needed to explore."
+    />
+    <meta name="theme-color" content="#123f35" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://openrouter.ai; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <title>TokenTrail — Find your free AI stack</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <aside class="sidebar">
+      <a class="brand" href="#offers" aria-label="TokenTrail home"
+        ><span class="brand-mark">t<span>•</span></span
+        >TokenTrail</a
+      >
+      <div class="workspace-label">YOUR AI STARTS HERE</div>
+      <nav aria-label="Main navigation">
+        <button data-view="offers" class="nav-item active">
+          <span aria-hidden="true">▦</span> Discover offers
+          <span class="nav-count" id="offer-count">7</span>
+        </button>
+        <button data-view="models" class="nav-item">
+          <span aria-hidden="true">◈</span> Free models
+          <span class="new-tag">LIVE</span>
+        </button>
+        <button data-view="match" class="nav-item">
+          <span aria-hidden="true">◎</span> Find my match
+        </button>
+        <button data-view="playground" class="nav-item">
+          <span aria-hidden="true">⌘</span> Playground
+        </button>
+        <button data-view="saved" class="nav-item">
+          <span aria-hidden="true">♡</span> Saved offers
+          <span id="saved-count" class="nav-count">0</span>
+        </button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="small-card">
+          <span class="leaf" aria-hidden="true">✳</span
+          ><strong>Start small. Build something.</strong>
+          <p>Your next idea doesn’t need a big API bill.</p>
+          <button class="text-button" data-view="match">
+            Find a free starting point
+          </button>
+        </div>
+        <a
+          href="https://github.com/Jameslovecs/free-token-finder"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open source on GitHub</a
+        ><button class="text-button muted" id="about-button">
+          Privacy & how this works
+        </button>
+      </div>
+    </aside>
+    <div class="shell">
+      <header class="topbar">
+        <span id="breadcrumb">Workspace <span>/</span> Discover offers</span
+        ><span class="top-note">Independent. Free to explore.</span>
+      </header>
+      <main id="main" tabindex="-1">
+        <section id="view-offers" class="view">
+          <div class="hero">
+            <div>
+              <div class="eyebrow">LESS SPENDING. MORE BUILDING.</div>
+              <h1>Your next idea.<br /><span>Your first free tokens.</span></h1>
+              <p>
+                Find a free AI API that fits your project.<br />Real offers,
+                clear limits, and a path to your first call.
+              </p>
+              <div class="hero-actions">
+                <button class="button primary" data-view="match">
+                  Find my match</button
+                ><button class="button subtle" data-view="models">
+                  Explore free models
+                </button>
+              </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="token token-back">✳</div>
+              <div class="token token-front">t<span>•</span></div>
+              <div class="art-note">BIG IDEAS. SMALL BUDGET.</div>
+            </div>
+          </div>
+          <div class="stats">
+            <div>
+              <strong id="stat-offers">7</strong
+              ><span>Source-backed offers</span>
+            </div>
+            <div>
+              <strong id="stat-free">4</strong><span>Recurring free tiers</span>
+            </div>
+            <div><strong>$0</strong><span>To explore this directory</span></div>
+            <div>
+              <strong>Dec 1, 2026</strong><span>Offer research checked</span>
+            </div>
+          </div>
+          <div class="section-heading">
+            <div>
+              <h2>Find your starting point</h2>
+              <p>Know what’s free before you sign up.</p>
+            </div>
+            <button class="text-button" id="share-filters">
+              Copy search link
+            </button>
+          </div>
+          <div class="filter-bar">
+            <label class="search"
+              ><span aria-hidden="true">⌕</span
+              ><input
+                id="offer-search"
+                type="search"
+                placeholder="Search providers, models, or capabilities…"
+                aria-label="Search offers" /></label
+            ><select id="capability-filter" aria-label="Filter by capability">
+              <option value="all">All capabilities</option>
+              <option value="chat">Chat & writing</option>
+              <option value="code">Coding</option>
+              <option value="vision">Vision</option>
+              <option value="audio">Audio</option>
+              <option value="embeddings">Embeddings</option></select
+            ><label class="checkbox"
+              ><input id="no-card" type="checkbox" /> No card required</label
+            >
+          </div>
+          <div class="filter-row">
+            <div class="tabs" id="kind-tabs" aria-label="Offer type">
+              <button class="selected" data-kind="all" aria-pressed="true">
+                All offers</button
+              ><button data-kind="free-tier" aria-pressed="false">
+                Free tiers</button
+              ><button data-kind="trial" aria-pressed="false">
+                Trials & evaluation</button
+              ><button data-kind="startup" aria-pressed="false">
+                Startup credits
+              </button>
+            </div>
+            <span id="result-count" class="muted" role="status"></span>
+          </div>
+          <div id="offers-grid" class="offer-grid"></div>
+          <div class="notice">
+            <span aria-hidden="true">ⓘ</span>
+            <p>
+              Free doesn’t mean unlimited. Limits, regional availability, and
+              model access can change. Each offer links to the provider’s
+              official terms. Capabilities vary by model.
+            </p>
+          </div>
+        </section>
+        <section id="view-models" class="view" hidden>
+          <div class="page-heading">
+            <div class="eyebrow">EXPLORE WHAT’S AVAILABLE</div>
+            <h1>Free models. Fresh from the source.</h1>
+            <p>
+              A live catalog of OpenRouter’s <code>:free</code> models with zero
+              listed input and output prices.
+            </p>
+          </div>
+          <div class="banner">
+            <div>
+              <strong>No key needed to browse.</strong>
+              <p>
+                Provider accounts are needed for inference. Availability and
+                capacity can change between requests.
+              </p>
+            </div>
+            <button id="refresh-models" class="button secondary">
+              Refresh catalog
+            </button>
+          </div>
+          <div class="filter-bar">
+            <label class="search"
+              ><span aria-hidden="true">⌕</span
+              ><input
+                id="model-search"
+                type="search"
+                placeholder="Search live models…"
+                aria-label="Search models" /></label
+            ><label class="checkbox"
+              ><input id="tools-filter" type="checkbox" /> Tool calling</label
+            >
+          </div>
+          <p id="models-status" class="muted" role="status"></p>
+          <div id="models-grid" class="model-grid"></div>
+        </section>
+        <section id="view-match" class="view" hidden>
+          <div class="page-heading">
+            <div class="eyebrow">A LITTLE DIRECTION GOES A LONG WAY</div>
+            <h1>Find your free starting point.</h1>
+            <p>
+              Tell us what you’re building. We’ll narrow down the offers and
+              explain the fit.
+            </p>
+          </div>
+          <div class="match-layout">
+            <form id="match-form" class="panel">
+              <h2>What do you need?</h2>
+              <label class="field"
+                >Main use case<select id="match-capability">
+                  <option value="chat">Chat & writing</option>
+                  <option value="code">Coding assistant</option>
+                  <option value="vision">Images & vision</option>
+                  <option value="audio">Audio & speech</option>
+                  <option value="embeddings">Search & embeddings</option>
+                </select></label
+              ><label class="checkbox"
+                ><input id="match-card" type="checkbox" checked />No credit
+                card</label
+              ><label class="checkbox"
+                ><input id="match-recurring" type="checkbox" checked />Recurring
+                free access only</label
+              ><button class="button primary" type="submit">
+                Show my matches
+              </button>
+              <p class="muted">
+                Matches use published capabilities and offer conditions. They
+                don’t guarantee signup eligibility or capacity.
+              </p>
+            </form>
+            <div>
+              <h2 id="match-title">Your starting points</h2>
+              <p id="match-summary" class="muted" role="status"></p>
+              <div id="match-results" class="match-results"></div>
+            </div>
+          </div>
+        </section>
+        <section id="view-playground" class="view" hidden>
+          <div class="page-heading">
+            <div class="eyebrow">FROM DISCOVERY TO YOUR FIRST CALL</div>
+            <h1>Try a free model.</h1>
+            <p>
+              Bring an OpenRouter key. Run a real request. Take the code with
+              you.
+            </p>
+          </div>
+          <div class="play-layout">
+            <form id="play-form" class="panel">
+              <div class="section-heading compact">
+                <h2>Your request</h2>
+                <span class="badge green">Free routes only</span>
+              </div>
+              <label class="field"
+                >OpenRouter API key<input
+                  id="api-key"
+                  type="password"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Paste your own API key"
+                  required
+              /></label>
+              <p class="hint">
+                Sent directly to OpenRouter over HTTPS. Kept in memory only;
+                never saved by TokenTrail.
+                <a
+                  href="https://openrouter.ai/settings/keys"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Get a key</a
+                >
+              </p>
+              <label class="field"
+                >Model<select id="play-model">
+                  <option value="openrouter/free">
+                    Auto-select a free model
+                  </option>
+                </select></label
+              ><label class="field"
+                >Prompt<textarea
+                  id="prompt"
+                  rows="5"
+                  maxlength="12000"
+                  required
+                  placeholder="What would you like to try?"
+                >
+Explain what an API token is in one sentence.</textarea
+                >
+              </label>
+              <div class="prompt-chips">
+                <button
+                  type="button"
+                  data-prompt="Write a friendly welcome message for a new budgeting app in 30 words."
+                >
+                  Write a welcome</button
+                ><button
+                  type="button"
+                  data-prompt="Write a JavaScript function that removes duplicates from an array. Explain it briefly."
+                >
+                  Try some code
+                </button>
+              </div>
+              <div class="button-row">
+                <button id="run-button" class="button primary" type="submit">
+                  Run free request</button
+                ><button
+                  id="cancel-button"
+                  class="button secondary"
+                  type="button"
+                  hidden
+                >
+                  Cancel</button
+                ><button id="clear-key" class="text-button" type="button">
+                  Clear key
+                </button>
+              </div>
+              <p class="hint">
+                Up to 512 output tokens. No automatic paid fallback. Your prompt
+                follows the chosen provider’s data policy.
+              </p>
+            </form>
+            <div class="panel response-panel">
+              <div class="section-heading compact">
+                <h2>Response</h2>
+                <span id="response-state" class="badge">Ready</span>
+              </div>
+              <div id="response-placeholder" class="response-placeholder">
+                <span aria-hidden="true">✳</span>
+                <h3>A small prompt. A real possibility.</h3>
+                <p>
+                  Add your key and run a request.<br />Your model’s answer will
+                  appear here.
+                </p>
+              </div>
+              <pre id="response-output" tabindex="0" hidden></pre>
+              <p id="response-meta" class="muted" role="status"></p>
+              <button id="copy-response" class="text-button" hidden>
+                Copy response
+              </button>
+            </div>
+          </div>
+          <div class="panel code-panel">
+            <div class="section-heading compact">
+              <div>
+                <h2>Make it yours</h2>
+                <p>
+                  Set <code>OPENROUTER_API_KEY</code> in your environment. Your
+                  key is never included in these examples.
+                </p>
+              </div>
+              <div class="button-row">
+                <select id="code-language" aria-label="Code language">
+                  <option value="javascript">JavaScript</option>
+                  <option value="python">Python</option>
+                  <option value="curl">cURL</option></select
+                ><button id="copy-code" class="button secondary">
+                  Copy code
+                </button>
+              </div>
+            </div>
+            <pre id="code-output" tabindex="0"></pre>
+          </div>
+        </section>
+        <section id="view-saved" class="view" hidden>
+          <div class="section-heading page-heading">
+            <div>
+              <div class="eyebrow">YOUR NEXT STEPS, IN ONE PLACE</div>
+              <h1>Your shortlist.</h1>
+              <p>
+                Saved on this browser. Open an offer to track its setup
+                checklist.
+              </p>
+            </div>
+            <button id="export-saved" class="button secondary">
+              Export shortlist
+            </button>
+          </div>
+          <div id="saved-grid" class="offer-grid"></div>
+        </section>
+        <footer>
+          <span><strong>TokenTrail</strong> · A clearer path to free AI.</span
+          ><span
+            >No affiliate links. No tracking.
+            <button class="text-button" id="footer-about">
+              How it works
+            </button></span
+          >
+        </footer>
+      </main>
+    </div>
+    <div id="compare-bar" class="compare-bar" hidden>
+      <span id="compare-label"></span>
+      <div class="button-row">
+        <button class="text-button" id="clear-compare">Clear</button
+        ><button class="button primary" id="open-compare">
+          Compare offers
+        </button>
+      </div>
+    </div>
+    <dialog id="detail-dialog">
+      <div id="detail-content"></div>
+      <button
+        class="dialog-close"
+        data-close="detail-dialog"
+        aria-label="Close offer details"
+      >
+        ×
+      </button>
+    </dialog>
+    <dialog id="compare-dialog" class="wide-dialog">
+      <h2>Compare your options</h2>
+      <p class="muted">
+        Check the limits that matter before choosing a provider.
+      </p>
+      <div id="compare-content" class="table-wrap"></div>
+      <button
+        class="dialog-close"
+        data-close="compare-dialog"
+        aria-label="Close comparison"
+      >
+        ×
+      </button>
+    </dialog>
+    <dialog id="about-dialog">
+      <div class="eyebrow">BUILT FOR BUILDERS</div>
+      <h2>A directory you can inspect.</h2>
+      <p>
+        TokenTrail is an independent, open-source finder for AI API offers.
+        Official sources were reviewed on December 1, 2026. The offers are
+        curated, not continuously monitored. The model catalog loads live from
+        OpenRouter when you open or refresh it.
+      </p>
+      <h3>Your data stays simple.</h3>
+      <p>
+        Saved offers and checklist progress stay in this browser’s local
+        storage. We use no analytics or advertising cookies. Hosting
+        infrastructure may process standard request logs. API keys stay in the
+        page’s memory and are cleared on reload. Playground requests go directly
+        to OpenRouter; OpenRouter and the chosen provider handle your prompt
+        under their terms.
+      </p>
+      <h3>What “free” means here</h3>
+      <p>
+        Recurring allowances, evaluation keys, and conditional startup programs
+        are labeled separately. We don’t issue credits, guarantee eligibility,
+        or bypass provider limits. A request count, a token count, and a compute
+        allowance are different units.
+      </p>
+      <p>
+        <a
+          href="https://github.com/Jameslovecs/free-token-finder/issues/new"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Report an outdated offer or a bug</a
+        >
+      </p>
+      <button id="clear-data" class="button secondary">
+        Clear saved offers & checklist data</button
+      ><button
+        class="dialog-close"
+        data-close="about-dialog"
+        aria-label="Close information"
+      >
+        ×
+      </button>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+  </body>
+</html>
